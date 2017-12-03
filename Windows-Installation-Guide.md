@@ -1,6 +1,6 @@
-#Windows Installation Guide
+# Windows Installation Guide
 
-##Prerequisites 
+## Prerequisites 
 * Install Git - Use windows installer ([https://git-scm.com/downloads](https://git-scm.com/downloads))
 * Install Python 3 (make sure it's python 3) - use windows installer (Check your computer if 32 bit or 64 bit and download accordingly) Latest Python 3 installer: [https://www.python.org/downloads/release/python-363/](https://www.python.org/downloads/release/python-363/)
 
