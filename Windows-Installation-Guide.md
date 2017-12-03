@@ -20,3 +20,16 @@
 If you get this error: "Microsoft Visual C++ 10.0 is required (Unable to find vcvarsall.bat)." You must install Microsoft C++ 10.0 from ([https://www.microsoft.com/en-nz/download/details.aspx?id=5555](https://www.microsoft.com/en-nz/download/details.aspx?id=5555). If this still doesn't work follow this solution on Stack Overflow [https://stackoverflow.com/a/34048443/8625593](https://stackoverflow.com/a/34048443/8625593)
 
 🎉 Congratulations you have installed Bassa for Windows! 🎉 
+
+## Bassa UI installation
+Now if you want a nice looking interface, instead of a boring terminal (sorry terminal), then there are a few extra steps required to install the dependencies. 
+
+1. Navigate to the 'bassa-windows' folder (main folder created when unzipping zip file). If you were just following the previous instructions, then you will be inside in the 'components/core' directory. Just click the back button twice (or go up a directory twice) - this should get you to the correct folder. 
+
+2. Inside the 'bassa-windows' folder navigate the folder(directory) labeled 'ui' . 
+
+3. Open up your CMD prompt inside of the folder (this can be done by SHIFT + right click, 'Open Command Prompt Here'). In the command prompt run the command `npm install` . 
+
+If you get an error running `npm install`, then you probably haven't installed it. NPM comes bundled with Node.js. So all you have to do is install node.js (from [https://nodejs.org/en/](https://nodejs.org/en/)), and there you go.
+
+🎉 Congratulations, you have installed Bassa's UI 🎉   
