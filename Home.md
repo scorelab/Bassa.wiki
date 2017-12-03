@@ -23,4 +23,4 @@ Progressive Web apps have the ability to deliver an amazing user experience and 
 * **Eliminate the need different app stores**:
 Progressive web-apps can directly be downloaded onto the user’s home screen without the use of any app store like google play store, blackberry app world, etc. Thus making it easier to get these apps on one’s phone.
 
-This world is full of precarious elements in life where every being is looking for a solution which is **simple yet powerful** enough to act as a _silver lining in the sky_ and needless to opine, Progressive Web Apps are the **solution** for which we’ve been looking. They are a hope for a better tomorrow, and the tomorrow can be better only if we start working at it from today.
+This world is full of precarious elements in life where every being is looking for a solution which is **simple yet powerful** enough to act as a _silver lining in the sky_ and needless to say, Progressive Web Apps are the **solution** for which we’ve been looking. They are a hope for a better tomorrow, and the tomorrow can be better only if we start working at it from today.
