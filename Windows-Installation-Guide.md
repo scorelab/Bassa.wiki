@@ -15,11 +15,11 @@
 
 5. Open CMD in that directory (one way to do that is Shift + right click, click 'Open command prompt here')
 
-6. Type and run the command `python setup.py develop` . **NOTE** If you get an error either you haven't installed python or it hasn't been installed correctly. If you get the error 'python is not recognized as an internal or external command', generally you must add python to PATH (tutorial here: [https://superuser.com/questions/143119/how-to-add-python-to-the-windows-path](https://superuser.com/questions/143119/how-to-add-python-to-the-windows-path))
+6. Type and run the command `python setup.py develop` . **NOTE** If you get the error 'python is not recognized as an internal or external command', generally you must add python to PATH (tutorial here: [https://superuser.com/questions/143119/how-to-add-python-to-the-windows-path](https://superuser.com/questions/143119/how-to-add-python-to-the-windows-path))
 
-If you get this error: "Microsoft Visual C++ 10.0 is required (Unable to find vcvarsall.bat)." You must install Microsoft C++ 10.0 from ([https://www.microsoft.com/en-nz/download/details.aspx?id=5555](https://www.microsoft.com/en-nz/download/details.aspx?id=5555). If this still doesn't work follow this solution on Stack Overflow [https://stackoverflow.com/a/34048443/8625593](https://stackoverflow.com/a/34048443/8625593)
+If you get the error: "Microsoft Visual C++ 10.0 is required (Unable to find vcvarsall.bat)." You must install Microsoft C++ 10.0 from ([https://www.microsoft.com/en-nz/download/details.aspx?id=5555](https://www.microsoft.com/en-nz/download/details.aspx?id=5555). If this still doesn't work follow this solution on Stack Overflow [https://stackoverflow.com/a/34048443/8625593](https://stackoverflow.com/a/34048443/8625593)
 
-🎉 Congratulations you have installed Bassa for Windows! 🎉 
+You can now run the Bassa backend with `python Main.py`
 
 ## Bassa UI installation
 Now if you want a nice looking interface, instead of a boring terminal (sorry terminal), then there are a few extra steps required to install the dependencies. 
@@ -34,6 +34,6 @@ If you get an error running `npm install`, then you probably haven't installed i
 
 4. Next you must install Bower. In a command prompt type and run `npm install -g bower` (the -g flag installs it globally) 
 
-5. Now you have to install Gulp. in a command prompt type and run `npm install --global gulp` (again the --global flag installs the package globally) 
+5. Install Gulp with `npm install --global gulp`
 
-🎉 Congratulations, you have installed Bassa's UI 🎉   
+Run Bassa UI with `gulp serve`  
