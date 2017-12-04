@@ -32,4 +32,8 @@ Now if you want a nice looking interface, instead of a boring terminal (sorry te
 
 If you get an error running `npm install`, then you probably haven't installed it. NPM comes bundled with Node.js. So all you have to do is install node.js (from [https://nodejs.org/en/](https://nodejs.org/en/)), and there you go.
 
+4. Next you must install Bower. In a command prompt type and run `npm install -g bower` (the -g flag installs it globally) 
+
+5. Now you have to install Gulp. in a command prompt type and run `npm install --global gulp` (again the --global flag installs the package globally) 
+
 🎉 Congratulations, you have installed Bassa's UI 🎉   
