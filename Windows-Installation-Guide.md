@@ -36,4 +36,7 @@ If you get an error running `npm install`, then you probably haven't installed i
 
 5. Install Gulp with `npm install --global gulp`
 
-Run Bassa UI with `gulp serve`  
+Run Bassa UI with `gulp serve` 
+
+
+DB setup and aria2 installation is identical to the other platforms and the instructions can be found on the README 
