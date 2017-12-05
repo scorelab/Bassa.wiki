@@ -1,5 +1,5 @@
 # Installation Guide (Linux)
-**Note:** This process has been tested on Debian based Distros. While it should work on other Distros as well, we haven't tested it.
+**Note:** Installation process outlined here has been tested on Debian based Distros. While it should work on other distros, we haven't tested it.
 ### Open Terminal and Execute the following commands
 1) Change Directory to the folder where you want to install Bassa
 2) To clone the project, type: ` https://github.com/scorelab/Bassa.git`
@@ -52,5 +52,3 @@
    ```
    $ sudo apt install npm
    ```
-
-### Now you're all set to run Bassa on your Linux system. 
