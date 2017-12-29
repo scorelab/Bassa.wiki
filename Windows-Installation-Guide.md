@@ -40,3 +40,25 @@ Run Bassa UI with `gulp serve`
 
 
 DB setup and aria2 installation is identical to the other platforms and the instructions can be found on the README 
+
+## Automatic server start
+Inside the repo there is a bat file which if ran will automatically run the commands `python Main.py` and `gulp serve` -
+ starting the core and ui modules of Bassa. For each of these commands it will open a new cmd window. To start the server just double click the file, and a cmd window should pop up. 
+
+Now if you receive no errors then the window will say `SUCCESSFULLY STARTED UI` and `SUCCESSFULLY STARTED TEST SERVER`. Now there are a few errors that may occur before it starts the ui and test server. If you receive a message beginning and ending with a line of asterisks (*), then that's unfortunately means that there is an error. Before starting the server the bat file tests for the dependencies. It does this by basically running the cmd command for that program (for example if python is installed, the command `python` should not return any errors.) With each error there will be an explanation on how to fix it. All of the errors suggest that you download (if you haven't already) the program that cannot be ran. But the program checks to see if something is installed by just running the CMD command, which means the program's .exe file may exists somewhere but it will still give an error because the directory of the .exe is not in the PATH environment variable. The PATH environment variable is where CMD will look for the application you have asked to run through the command prompt. This saves time as the computer knows where to look for it. A tutorial on how to add application to path: [https://msdn.microsoft.com/en-us/library/office/ee537574(v=office.14).aspx](https://msdn.microsoft.com/en-us/library/office/ee537574(v=office.14).aspx) . If you get an error from the `gulp server` ui cmd, or the 'python Main.py` test server cmd, then it is an issue regarding the server itself. Double check on dependencies as the .bat file currently doesn't check all of them (refer to 'For developers' section for the list of dependencies it currently checks). 
+
+### For Developers
+Currently the .bat file checks for the following dependecies (if any are added please add them here):
+* Python
+* NodeJS
+* NPM (which should be bundled with nodejs)
+* Gulp
+
+If you get an error like `python: can't open file 'components/core/Main.py': [Errno 2] No such file or directory` or `The system cannot find the path specified.` then files have been changed inside the repo. To understand these errors we need to look at the code:
+
+`start cmd /k "ECHO Python Test Server & python components/core/Main.py"` 
+This line starts the python test server. The `start cmd /k` part opens a new cmd window and anything following - surrounded with speech quotes, will be ran. The `ECHO Python Test Server` is not very important, what is important is the `python components/core/Main.py`. The 'python' part calls the Python.exe. Following the keyword 'python' is the directory to the python file that you want python.exe to run. However if `Main.py` is moved then the `components/core/Main.py` is incorrect, which produces the error `python: can't open file 'components/core/Main.py': [Errno 2] No such file or directory` . To fix this change it to the correct directory of Main.py.
+
+`START cmd /k "ECHO Frontend Node Module & cd ui & gulp serve"`
+Again this line opens a cmd and ECHO's a line to it, but the important part is the `cd ui`. This changes the working directory for the cmd to run the command `gulp serve` ('cd' stands for 'change directory'). If the ui components are moved to a different directory then change the target directory for the 'cd' command. If the command is not changed then you may get the error: `The system cannot find the path specified.`
+ 
