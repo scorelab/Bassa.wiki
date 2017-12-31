@@ -20,6 +20,7 @@
 If you get the error: "Microsoft Visual C++ 10.0 is required (Unable to find vcvarsall.bat)." You must install Microsoft C++ 10.0 from ([https://www.microsoft.com/en-nz/download/details.aspx?id=5555](https://www.microsoft.com/en-nz/download/details.aspx?id=5555). If this still doesn't work follow this solution on Stack Overflow [https://stackoverflow.com/a/34048443/8625593](https://stackoverflow.com/a/34048443/8625593)
 
 You can now run the Bassa backend with `python Main.py`
+Furthermore, you can also start the backend as well as the UI, by running a bat file. (refer to the Automatic Server Start section of this article)
 
 ## Bassa UI installation
 Now if you want a nice looking interface, instead of a boring terminal (sorry terminal), then there are a few extra steps required to install the dependencies. 
@@ -37,6 +38,7 @@ If you get an error running `npm install`, then you probably haven't installed i
 5. Install Gulp with `npm install --global gulp`
 
 Run Bassa UI with `gulp serve` 
+Again, you can also start the backend as well as the UI, by running a bat file. (refer to the Automatic Server Start section of this article)
 
 
 DB setup and aria2 installation is identical to the other platforms and the instructions can be found on the README 
