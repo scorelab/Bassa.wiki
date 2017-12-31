@@ -1,16 +1,33 @@
 # Windows Installation Guide
 
 ## Prerequisites 
-* Install Git - Use windows installer ([https://git-scm.com/downloads](https://git-scm.com/downloads))
 * Install Python 3 (make sure it's python 3) - use windows installer (Check your computer if 32 bit or 64 bit and download accordingly) Latest Python 3 installer: [https://www.python.org/downloads/release/python-363/](https://www.python.org/downloads/release/python-363/)
 
 ## Installation
-1. Download Repository (https://github.com/scorelab/Bassa/tree/windows) to local storage. This can be done by clicking the green button labelled "Clone or download", followed by clicking on the "Download ZIP" on the menu that just appeared. Once downloaded unzip file in desired directory.
+1. Download Repository (https://github.com/scorelab/Bassa) to local storage. This can be done by clicking the green button labelled "Clone or download", followed by clicking on the "Download ZIP" on the menu that just appeared. Once downloaded unzip file in desired directory.
 
-2. Navigate to folder 'Bassa-windows' (which should of been created when unzipping the zip file downloaded.) Right click inside the folder, and on the menu, click 'Git Bash here'. If it's not there then you haven't or incorrectly, installed Git (refer to prerequisites).
+2. Navigate to folder 'Bassa-master' (which should of been created when unzipping the zip file downloaded.) On linux systems you would normally run setup.sh but windows doesn't support `sudo' or 'apt-get' , which means we will have to install some of the dependencies manually.
 
-3. In the Git Bash terminal, type `sh setup.sh`. 
-
+3. Using the setup.sh as a checklist we will manually install the dependecies inside of it.
+   * Pip: In linux we would normally install pip, but pip is bundled with python 3.x for windows so there is no need
+   * SetupTools: To install setuptools in cmd run `pip install setuptools`
+   * Aria2: Now there is no installer for aria2 so it will be harder to install. First go to [https://aria2.github.io/]
+     (https://aria2.github.io/) and download the latest version as a zip (the file should look like ` aria2-1.33.1-win-
+      32bit-build1.zip` or `aria2-1.33.1-win-64bit-build1.zip`) . Make sure you download the 64 bit or 32 bit version 
+     depending on your computer. Unzip the zip file - you could do this in any directory really, but you could put it in 
+     the 'programs' folder if you want. After unzipping look inside the folder there should be an .exe, if there isn't, 
+     then you probably have downloaded the wrong file. Now copy the directory of the folder, not the .exe. Now just enter 
+     the directory into your PATH environment variable (tutorial here: [https://msdn.microsoft.com/en-us/library/office/ee537574(v=office.14).aspx](https://msdn.microsoft.com/en-us/library/office/ee537574(v=office.14).aspx))
+   * MySQL server: Download the windows installer from [https://dev.mysql.com/downloads/installer/](https://dev.mysql.com/downloads/installer/)   
+    Go through the installer instructions. Make sure that you have selected to install the mysql server component, as well 
+    as the connectors (C connectors
+   * Libmysqlclient: should be installed with the automatic installer used above. If that didn't work you can install the 
+     c connector (which is contains the libmysqlclient-dev) through a msi installer that can be downloaded from [https://dev.mysql.com/downloads/connector/c/](https://dev.mysql.com/downloads/connector/c/) 
+   * Node: Install node using the installer which can be downloaded from [https://nodejs.org/en/](https://nodejs.org/en/)
+   * Bower: You can install bower using npm, which is bundled with node. To do this open a command prompt and type `npm 
+     install -g bower`
+   * Gulp: Again you can install gulp using npm, which is bundled with Node. To do this open a command prompt and type 
+     `npm install -g gulp`
 4. Navigate (in file explorer or CMD) to the folder 'components', then 'core'.
 
 5. Open CMD in that directory (one way to do that is Shift + right click, click 'Open command prompt here')
