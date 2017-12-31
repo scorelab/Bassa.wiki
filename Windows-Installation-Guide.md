@@ -20,7 +20,8 @@
 If you get the error: "Microsoft Visual C++ 10.0 is required (Unable to find vcvarsall.bat)." You must install Microsoft C++ 10.0 from ([https://www.microsoft.com/en-nz/download/details.aspx?id=5555](https://www.microsoft.com/en-nz/download/details.aspx?id=5555). If this still doesn't work follow this solution on Stack Overflow [https://stackoverflow.com/a/34048443/8625593](https://stackoverflow.com/a/34048443/8625593)
 
 You can now run the Bassa backend with `python Main.py`
-Furthermore, you can also start the backend as well as the UI, by running a bat file. (refer to the Automatic Server Start section of this article)
+
+Furthermore, you can also start the backend as well as the UI, by running one single bat file. (refer to the Automatic Server Start section of this article)
 
 ## Bassa UI installation
 Now if you want a nice looking interface, instead of a boring terminal (sorry terminal), then there are a few extra steps required to install the dependencies. 
@@ -38,10 +39,20 @@ If you get an error running `npm install`, then you probably haven't installed i
 5. Install Gulp with `npm install --global gulp`
 
 Run Bassa UI with `gulp serve` 
+
 Again, you can also start the backend as well as the UI, by running a bat file. (refer to the Automatic Server Start section of this article)
 
 
 DB setup and aria2 installation is identical to the other platforms and the instructions can be found on the README 
+
+## Manual Server Start
+You can either use the bat file to start your server, or you can manually run the commands. There are a total of two commands that have to be run in separate command prompt windows to get it up ad running.
+
+First open a command prompt and navigate to the components/core folder in the repo (the 'cd' command is very useful). Once the working directory for the cmd is in the components/core folder, run `python Main.py`  . If the command prompt prints out `Server initialized for gevent.` then the test server is running and is ready. NOTE.Keep the CMD window open to keep the server from stopping.
+
+Next open a new command prompt, and navigate to the ui/ folder in the repo (again 'cd' command is useful). Once  the working directory for the cmd windows is the ui/ folder, run 'gulp serve` . If it is functioning correctly then you should see an output of text. It should begin with `[09:53:11] Using gulpfile ~\Documents\Coding\Bassa-master\ui\gulpfile.js` Remember the time (the [09:53:11]) will vary as well as the directory part, depending on where you put the repo.
+
+If using the chrome browser, for me it opens a new tab which has it's url set to `localhost:3000` . If this doesn't happen for you look at the cmd window where you ran `gulp serve`. There should be a line that looks something like `[BS] Local URL: http://localhost:3000/ ` copy and paste the url into your browser of choice. It should load onto the Bassa login screen.
 
 ## Automatic server start
 Inside the repo there is a bat file which if ran will automatically run the commands `python Main.py` and `gulp serve` -
