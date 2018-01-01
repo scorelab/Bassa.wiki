@@ -16,9 +16,7 @@
    ```
 6) Type the following commands in the root of the project:
    ```
-   mysql -u root -p
-   use Bassa;
-   set autocommit=0; source Bassa.sql; Commit;
+   mysql -u root -p  Bassa < Bassa.sql
    ```
    Open components/core/DBCon.py in the project folder and setup database username and password. <br>
 7) To test the server, run the following commands: 
