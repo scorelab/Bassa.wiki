@@ -16,6 +16,6 @@ Once developed, Bassa will save internet bandwidth by downloading files when the
 - After the admin has approved the download, your file begins to download. It gets saved on the local servers from which you can get your files without the use of external bandwidth <br>
 - In the “Completed” section, you can view all the details of downloads that Bassa has completed till now
 
-Bassa is an essential tool for managing downloads and to make the best use of Internet Bandwidth. If you want to suggest a new one, or even better, if you want to help developing it further then visit https://github.com/scorelab/Bassa
+Bassa is an essential tool for managing downloads and to make the best use of Internet Bandwidth. If you want to suggest a new feature, or even better, if you want to help develop Bassa further then visit the [Github Repository](https://github.com/scorelab/Bassa)
 
 Video tutorial on how to use Bassa: https://youtu.be/NxS8T1EphCA 
