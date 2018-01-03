@@ -1,7 +1,6 @@
 # Installation Guide (Linux)
 INSTALLATION VIDEO
-![VIDEO TUTORIAL](https://drive.google.com/file/d/1Rw5xC0rnFOakCkrJSoN_F_Bep2OI_3Tg/view)
-
+[VIDEO TUTORIAL](https://drive.google.com/file/d/1Rw5xC0rnFOakCkrJSoN_F_Bep2OI_3Tg/view)
 
 **Note:** Installation process outlined here has been tested on Debian based Distros. While it should work on other distros, we haven't tested it.
 ### Open Terminal and Execute the following commands
