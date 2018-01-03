@@ -1,14 +1,14 @@
 # Installation Guide (MacOS)
 ## Dependencies
 
-### UI
+### UI :
 
-### Backend
+### Backend :
 
 ## Procedures
 
-### UI
+### UI :
 
-### Backend
+### Backend :
 
 ## Troubleshooting
