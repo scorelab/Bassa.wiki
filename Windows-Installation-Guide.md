@@ -20,7 +20,8 @@
      the directory into your PATH environment variable (tutorial here: [https://msdn.microsoft.com/en-us/library/office/ee537574(v=office.14).aspx](https://msdn.microsoft.com/en-us/library/office/ee537574(v=office.14).aspx))
    * MySQL server: Download the windows installer from [https://dev.mysql.com/downloads/installer/](https://dev.mysql.com/downloads/installer/)   
     Go through the installer instructions. Make sure that you have selected to install the mysql server component, as well 
-    as the connectors (C connectors
+    as the connectors (C connectors). You will be asked to make a root password and a admin's username and password. TAKE 
+    NOTE OF THESE
    * Libmysqlclient: should be installed with the automatic installer used above. If that didn't work you can install the 
      c connector (which is contains the libmysqlclient-dev) through a msi installer that can be downloaded from [https://dev.mysql.com/downloads/connector/c/](https://dev.mysql.com/downloads/connector/c/) 
    * Node: Install node using the installer which can be downloaded from [https://nodejs.org/en/](https://nodejs.org/en/)
@@ -39,6 +40,15 @@ If you get the error: "Microsoft Visual C++ 10.0 is required (Unable to find vcv
 You can now run the Bassa backend with `python Main.py`
 
 Furthermore, you can also start the backend as well as the UI, by running one single bat file. (refer to the Automatic Server Start section of this article)
+
+## Database Setup
+You should already have installed the MySQL community server through the windows installer - download [https://dev.mysql.com/downloads/installer/](https://dev.mysql.com/downloads/installer/) . During the setup you made a root password - take note of this! 
+
+Now if you have installed everything correctly, you should be able to search up - on windows, the application 'MySQL <version_number> Command Line Client'. Open this. The prompt will ask you for your root password that you created during the installation. If you have forgotten it the easiest way is to uninstall the server and reinstall again. Now type the command `create database Bassa;` (don't forget the semicolon). No errors should appear. You can now exit the Command Line Client.
+
+Now open CMD in the root of the repository. Type the command `mysql -u root -p  Bassa < Bassa.sql` It will ask you to provide a root password to continue. If it works there will be no errors.
+
+Now open components/core/DBCon.py , inside there will be a text field holder of BASSA_DB_USERNAME, BASSA_DB_PASSWORD, BASSA_DB_NAME. When you installed MySQL you were asked to create a user, with a username and password. Replace BASSA_DB_USERNAME and BASSA_DB_PASSWORD , with the those accordingly. BASSA_DB_NAME is the name of the database. If you have followed the previous instructions then the name of you database will be `Bassa` . Replace BASSA_DB_NAME with it.  
 
 ## Bassa UI installation
 Now if you want a nice looking interface, instead of a boring terminal (sorry terminal), then there are a few extra steps required to install the dependencies. 
@@ -63,6 +73,12 @@ Again, you can also start the backend as well as the UI, by running a bat file. 
 DB setup and aria2 installation is identical to the other platforms and the instructions can be found on the README 
 
 ## Manual Server Start
+
+Quick summary (extensive instructions just below): <br>
+* Run this command in a new cmd in the 'components/core folder' - `python Main.py`
+* Run this comand in a new cmd in the '/ui' folder - `gulp serve`
+* Run this command in a new cmd in the main folder of the repository - `aria2c --enable-rpc`
+
 You can either use the bat file to start your server, or you can manually run the commands. There are a total of two commands that have to be run in separate command prompt windows to get it up ad running.
 
 First open a command prompt and navigate to the components/core folder in the repo (the 'cd' command is very useful). Once the working directory for the cmd is in the components/core folder, run `python Main.py`  . If the command prompt prints out `Server initialized for gevent.` then the test server is running and is ready. NOTE.Keep the CMD window open to keep the server from stopping.
