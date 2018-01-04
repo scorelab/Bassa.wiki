@@ -1,5 +1,7 @@
 # Windows Installation Guide
 
+You can even refer to the Video Tutorial on [YouTube](https://youtu.be/QAQaThaUOgE) by Adhyan Dhull
+
 ## Prerequisites 
 * Install Python 3 (make sure it's python 3) - use windows installer (Check your computer if 32 bit or 64 bit and download accordingly) Latest Python 3 installer: [https://www.python.org/downloads/release/python-363/](https://www.python.org/downloads/release/python-363/)
 
