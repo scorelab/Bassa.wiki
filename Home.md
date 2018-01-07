@@ -1,5 +1,3 @@
-#Progressive Web Apps
-
 **Progressive Web Apps** are a new way to deliver app experiences to the people.
 
 ## _Progressive Web Apps_ are-
