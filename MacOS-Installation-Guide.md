@@ -58,7 +58,11 @@
    ```
    python3 Main.py
    ```
-   While running the above the 
+   While running the above the command, you might get errors saying some modules are not installed, try installing the modules by running
+
+   ```
+   pip3 install <module name>
+   ```
 9. Open a new terminal and navigate to the `ui` directory and run 
    ```
    npm install
