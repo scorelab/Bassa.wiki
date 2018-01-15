@@ -19,6 +19,13 @@
    ```
    brew install aria2
    ```
+  Sometimes, brew may not contain the package, if you get an error saying package not found, run the following commands
+
+   ```
+   ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" < /dev/null 2> /dev/null
+
+   brew install aria2   
+   ```
 5. Now you need to download the python modules required to run Bassa. Change directory to `components/core` and run command: 
    ```
    python3 setup.py develop
@@ -51,6 +58,7 @@
    ```
    python3 Main.py
    ```
+   While running the above the 
 9. Open a new terminal and navigate to the `ui` directory and run 
    ```
    npm install
