@@ -68,6 +68,7 @@
    npm install
    ```
 10. To start Bassa, run the command:
+   In the ui directory run the following command to start the Web Application
    ```
    gulp serve
    //For the admin account- username: rand and password: pass
