@@ -34,6 +34,18 @@ def close_db_con () :
     if _db!=None:
        _db.close()
 ```
+You can either change the values in DBCon.py as above or if you have latest codes with you, set the database credentials as environment variables. But check if your DBCon.py has the following line.
+```
+MySQLdb.connect("db", os.environ.get('BASSA_DB_USERNAME'), os.environ.get('BASSA_DB_PASSWORD'), os.environ.get('BASSA_DB_NAME'))
+```
+
+If yes, then set these environment variables with your DB details.
+```
+    BASSA_DB_USERNAME
+    BASSA_DB_PASSWORD
+    BASSA_DB_NAME
+```
+If you are on Linux, you can do this like export BASSA_DB_NAME=bassa likewise.
 ## Windows
 ### - Microsoft Visual C++ 10.0 is required (Unable to find vcvarsall.bat).
 **The Problem** <br>
