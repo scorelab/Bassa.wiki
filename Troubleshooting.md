@@ -6,7 +6,34 @@ Let's discuss the commonly faced errors and how to fix them here.
 Main.py, aria2c and gulp serve; all three were working correctly but the downloads that were being added were not initializing even when the admin clicked on the 'Start' button. <br>
 **Solution** <Br>
 Some modules necessary for Main.py that were maybe responsible for starting downloads were missing, eg: `websocket-client`. To solve this, just install the module using pip, eg: `pip3 install websocket-client`
+### - sqlalchemy.exc.InvalidRequestError: This connection is closed 
+The solution varies from distro to distro but for problems like this
 
+![screenshot from 2018-01-01 20-35-59](https://user-images.githubusercontent.com/28682735/34470126-d232cac6-ef3b-11e7-84b1-42f2370de352.png)
+
+You've got to add your credentials to the DBCon.py. Sample code for DBCon.py is as follows
+```
+import MySQLdb
+import os
+
+_db=None
+
+
+def get_db_con () :
+    global _db
+    if _db==None:
+        try:
+            _db=MySQLdb.connect(user="TYPE_YOUR_USERNAME",passwd="TYPE_YOUR_PASSWORD",db="Bassa")
+            return _db
+        except:
+            return None
+    else:
+        return _db
+
+def close_db_con () :
+    if _db!=None:
+       _db.close()
+```
 ## Windows
 ### - Microsoft Visual C++ 10.0 is required (Unable to find vcvarsall.bat).
 **The Problem** <br>
