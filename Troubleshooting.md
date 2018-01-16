@@ -45,7 +45,7 @@ If yes, then set these environment variables with your DB details.
     BASSA_DB_PASSWORD
     BASSA_DB_NAME
 ```
-If you are on Linux, you can do this like export BASSA_DB_NAME=bassa likewise.
+If you are on Linux, you can do this like export ```BASSA_DB_NAME=bassa``` likewise.
 ## Windows
 ### - Microsoft Visual C++ 10.0 is required (Unable to find vcvarsall.bat).
 **The Problem** <br>
