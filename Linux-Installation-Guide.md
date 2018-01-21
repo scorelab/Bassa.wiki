@@ -1,7 +1,7 @@
 # Installation Guide (Linux)
 You can even refer to the Video Tutorial on-
 - [Youtube](https://www.youtube.com/watch?v=96dD3AqTnPw) by Padam Chopra
-- [Google Drive](https://drive.google.com/file/d/1Rw5xC0rnFOakCkrJSoN_F_Bep2OI_3Tg/view)  by Moses Paul R
+- [Google Drive](https://drive.google.com/file/d/1Rw5xC0rnFOakCkrJSoN_F_Bep2OI_3Tg/view) [Youtube](https://www.youtube.com/watch?v=41GB3pVL5TI) by Moses Paul R
 
 **Note:** Installation process outlined here has been tested on Debian based Distros. While it should work on other distros, we haven't tested it.
 ### Open Terminal and Execute the following commands
