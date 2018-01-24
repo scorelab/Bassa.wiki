@@ -13,7 +13,7 @@ You can even refer to the Video Tutorial on [YouTube](https://youtu.be/QAQaThaUO
 3. Using the setup.sh as a checklist we will manually install the dependecies inside of it.
    * Pip: In linux we would normally install pip, but pip is bundled with python 3.x for windows so there is no need
    * SetupTools: To install setuptools in cmd run `pip install setuptools`
-   * Aria2: Now there is no installer for aria2 so it will be harder to install. First go to [https://aria2.github.io/]
+   * Aria2: **Youtube video on how to install:** [https://www.youtube.com/watch?v=VoMPvY0KtaQ](https://www.youtube.com/watch?v=VoMPvY0KtaQ)  Now there is no installer for aria2 so it will be harder to install. First go to [https://aria2.github.io/]
      (https://aria2.github.io/) and download the latest version as a zip (the file should look like ` aria2-1.33.1-win-
       32bit-build1.zip` or `aria2-1.33.1-win-64bit-build1.zip`) . Make sure you download the 64 bit or 32 bit version 
      depending on your computer. Unzip the zip file - you could do this in any directory really, but you could put it in 
