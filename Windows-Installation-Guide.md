@@ -50,7 +50,26 @@ Now if you have installed everything correctly, you should be able to search up 
 
 Now open CMD in the root of the repository. Type the command `mysql -u root -p  Bassa < Bassa.sql` It will ask you to provide a root password to continue. If it works there will be no errors.
 
-Now open components/core/DBCon.py , inside there will be a text field holder of BASSA_DB_USERNAME, BASSA_DB_PASSWORD, BASSA_DB_NAME. When you installed MySQL you were asked to create a user, with a username and password. Replace BASSA_DB_USERNAME and BASSA_DB_PASSWORD , with the those accordingly. BASSA_DB_NAME is the name of the database. If you have followed the previous instructions then the name of you database will be `Bassa` . Replace BASSA_DB_NAME with it.  
+Now open components/core/DBCon.py , inside there will be a text field holder of BASSA_DB_USERNAME, BASSA_DB_PASSWORD, BASSA_DB_NAME. When you installed MySQL you were asked to create a user, with a username and password. Replace BASSA_DB_USERNAME and BASSA_DB_PASSWORD , with the those accordingly. BASSA_DB_NAME is the name of the database. If you have followed the previous instructions then the name of you database will be `Bassa` . Replace BASSA_DB_NAME with it. 
+
+**NOTE :** On Windows Machine, the **MySQL Server version 8.x** introduces something called **'caching_sha2_password'** plugin that does not work with the existing codebase and gives the follwing error :
+```
+raise exc.InvalidRequestError("This connection is closed")
+sqlalchemy.exc.InvalidRequestError: This connection is closed
+```
+
+The exact issue being : 
+```
+"Authentication plugin 'caching_sha2_password' cannot be loaded."
+```
+
+This issue can be solved in one of two ways:
+
+1. Either downgrade the MySQL Server to 5.7.x.
+2. Change the password encryption method for MySQL Server.
+Refer this : https://stackoverflow.com/questions/49194719/authentication-plugin-caching-sha2-password-cannot-be-loaded
+
+The first method is easier. 
 
 ## Bassa UI installation
 Now if you want a nice looking interface, instead of a boring terminal (sorry terminal), then there are a few extra steps required to install the dependencies. 
