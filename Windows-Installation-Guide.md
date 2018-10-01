@@ -52,6 +52,11 @@ Now open CMD in the root of the repository. Type the command `mysql -u root -p  
 
 Now open components/core/DBCon.py , inside there will be a text field holder of BASSA_DB_USERNAME, BASSA_DB_PASSWORD, BASSA_DB_NAME. When you installed MySQL you were asked to create a user, with a username and password. Replace BASSA_DB_USERNAME and BASSA_DB_PASSWORD , with the those accordingly. BASSA_DB_NAME is the name of the database. If you have followed the previous instructions then the name of you database will be `Bassa` . Replace BASSA_DB_NAME with it. 
 
+So the final changes in **DBCon.py** would look like :
+```
+_db=MySQLdb.connect(host="localhost", user="YOUR_USERNAME", passwd="YOUR_PASSWORD",db= "Bassa")
+```
+
 **NOTE :** On Windows Machine, the **MySQL Server version 8.x** introduces something called **'caching_sha2_password'** plugin that does not work with the existing codebase and gives the follwing error :
 ```
 raise exc.InvalidRequestError("This connection is closed")
