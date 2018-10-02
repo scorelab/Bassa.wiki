@@ -53,8 +53,14 @@ Now open CMD in the root of the repository. Type the command `mysql -u root -p  
 Now open components/core/DBCon.py , inside there will be a text field holder of BASSA_DB_USERNAME, BASSA_DB_PASSWORD, BASSA_DB_NAME. When you installed MySQL you were asked to create a user, with a username and password. Replace BASSA_DB_USERNAME and BASSA_DB_PASSWORD , with the those accordingly. BASSA_DB_NAME is the name of the database. If you have followed the previous instructions then the name of you database will be `Bassa` . Replace BASSA_DB_NAME with it. 
 
 So the final changes in **DBCon.py** would look like :
+
+If the environment variables are being used, modify as following :
 ```
-_db=MySQLdb.connect(host="localhost", user="YOUR_USERNAME", passwd="YOUR_PASSWORD",db= "Bassa")
+_db=MySQLdb.connect("db", os.environ.get('YOUR_DB_USERNAME'), os.environ.get('YOUR_DB_PASSWORD'), os.environ.get('Bassa'))
+```
+ If the environment variables are not configured and hardcoded strings are being used, replace as :
+```
+_db=MySQLdb.connect(host="localhost", user="YOUR_DB_USERNAME", passwd="YOUR_DB_PASSWORD",db= "Bassa")
 ```
 
 **NOTE :** On Windows Machine, the **MySQL Server version 8.x** introduces something called **'caching_sha2_password'** plugin that does not work with the existing codebase and gives the follwing error :
