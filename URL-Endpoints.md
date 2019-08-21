@@ -87,4 +87,142 @@ Returns a JSON of all the users who has signed up and not been approved yet
 **/api/user/approve/<username>**
 ###### POST
 Headers: Content-type : Application/JSON, token: <auth token>
-Approve the user with given username
+Approve the user with given username        
+
+
+***
+
+### Storage Entity Endpoints:
+
+There are two types of storage entities, folders and files. The endpoint structure is similar for both, distinguished only by the `type` query parameter. It takes two values:
+ - `fr` for Folders
+ - `fl` for Files  
+
+**/api/user/:user_id/drive/:id/children**  
+Returns a list of two objects, for file and folder children respectively. Each object contains a list of names of the corresponding entity.  
+```
+GET /api/user/1/drive/1/children HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Cache-Control: no-cache
+```  
+
+**/api/user/:user_id/drive/:id/children**  
+Returns a list containing a single object with entity details (id, name, type)  
+```
+GET /api/user/1/drive/1?type=fr HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Cache-Control: no-cache
+```  
+
+**/api/user/:user_id/drive/:parent_id/add**  
+Adds entity with <parent_id> as the parent. Returns a success status object  
+```
+POST /api/user/1/drive/1/add?type=fr HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Content-Type: application/x-www-form-urlencoded
+
+name=<entity_name>
+```  
+
+**/api/user/:user_id/drive/:id/move**  
+Moves entity with id to a different folder having name=parent_name  
+```
+POST /api/user/1/drive/5/move?type=fr HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Content-Type: application/x-www-form-urlencoded
+
+parent_name=<name of new parent>
+```  
+
+**/api/user/:user_id/drive/:id/edit**  
+Edit entity name by id. Returns a success status object.    
+```
+PUT /api/user/1/drive/5/edit?type=fr HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Content-Type: application/x-www-form-urlencoded
+
+new_name=<new_name>
+```  
+**/api/user/:user_id/drive/:id/remove**  
+Remove entity by id.
+```
+DELETE /api/user/1/drive/2/remove?type=fl HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Cache-Control: no-cache
+```
+
+
+***
+
+### ACL Endpoints:
+
+There are 3 types of permissions, `owner`, `read` and `write`. Read and Write are granted by owners to other users for certain entities.  
+
+**/api/user/:user_id/drive/:id/check**  
+Check read/write access to an entity for a user
+```
+GET /api/user/2/drive/1/check?type=fr HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Cache-Control: no-cache
+```  
+
+**/api/user/:user_id/drive/shared**  
+Fetch all the shared entities of the user  
+```
+GET /api/user/1/drive/shared HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Cache-Control: no-cache
+```  
+
+**/api/user/drive/:id>/grant**  
+Grant access to a user to an entity
+```
+POST /api/user/drive/1/grant?type=fl HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Content-Type: application/x-www-form-urlencoded
+Cache-Control: no-cache
+
+user_name=<username>&access=<access_level>
+```  
+
+
+***
+
+### Upload Endpoint:
+
+**/api/user/:user_id/drive/:parent_id/upload**  
+A file object comes in the request object as multipart form data and is uploaded to the server, according to the config specs.  
+
+
+***
+
+### Notification Endpoints:
+
+**/api/user/:user_id/notifications**
+Poll for notifications of a user  
+```
+GET /api/user/1/notifications HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Cache-Control: no-cache
+```  
+
+**/api/user/:user_name/notification/add**  
+Save notification for actions for a user  
+```
+POST /api/user/rand/notification/add HTTP/1.1
+Host: 0.0.0.0:5000
+token: <auth_token>
+Content-Type: application/x-www-form-urlencoded
+
+notif=<sample_notification_string>
+```  
