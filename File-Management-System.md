@@ -1,4 +1,4 @@
-# File Management System for Bassa  
+## Permissioned File Management System for Bassa  
 
 File Management System is an extension of functionality for Bassa, where the users can now keep their files and folders in an organised fashion on the server, as well as share resources among other users. The idea is to take a leap toward a cloud-based storage service for resources, similar to existing drive services. The file system is based on an Access Control List(ACL) model, which allows for three levels of permission to users while sharing resources with others namely `OWNER`, `WRITE` and `READ`. On the basis of these operations, the users can perform the following actions on shared resources:  
 
@@ -57,15 +57,22 @@ Although there are a bunch of components that are built for implementing the fil
   
  - ACL Service
  - Drive Controller
+ - Notification Service
  - Upload Controller  
 
 The ACL Service is a global service which handles the entire flow of navigating into and out of a folder. It maintains the context of the current folder and its permission level for a user. It is basically a stack with each element being a pair of the current folder id and its permission access for that particular user. The permission defaults to `OWNER` while viewing their own folders/files and changes accordingly while viewing the shared documents. The stack contents signify the nested level in the directory tree, with each push meaning entering a folder and each pop meaning navigating back to the previous state. This design is required for storing permissions for every level in the tree. This service is injected in the Drive Controller.  
 
 The Drive Controller handles all the CRUD operations on resources depending on the permissions. It initialises by fetching children of a root folder element and all the resources shared by the user. The shared and owned flows both have the same template and logic. For CRUD operations, permissions are checked for every entity. This method defaults to `OWNER` in case the user in his own directory tree. The method checks the existing top of the context stack for permission to the current folder (in which the user is) and compares it to the permission of the resource in question (which has to be shared). The priority is given to the explicit permission of the entity to incorporate cases where the user has special/restricted permission to that resource (irrespective of the permission level of the parent folder). Based on the resulting access level, the user can CRUD on the entity. The back navigation is explicitly handled to maintain the ACL stack by popping current context and fetching children for the new parent_id on top of the stack.  
 
+The Notification service handles fetching and saving notifications in the following cases:  
+ - When a queued user download completes
+ - When a user signup request is approved
+ - When a user is granted access to a resource  
+The fetch method is a poller function which polls for notifications for that user after a set interval of time and also when the user wishes to read the notifications. Based on whether there are any new notifications, the frontend handles the view of the display icon. The save event is fired during the aforementioned three scenarios. The notification service is injectable into other controllers.
+
 The Upload service is responsible for wrapping the incoming file type into form data object and send it as a multipart form-data to the backend internally which uploads the file to the server. The User service handles user session, id and username for various methods which require them.  
 
 ***
 
 The aforementioned flow allows the user to seamlessly navigate through their directory tree and upload files and add folders. It also allows users to comfortably share resources with each other along with permission restrictions.  
-Some foreseeable future scopes for this project are upload tweaks like upload limits and automatic ZIP file conversions for large files and a user group contruct for better managing the resource sharing.
+Some foreseeable future scopes for this project are upload tweaks like upload limits and automatic ZIP file conversions for large files and a user group construct for better managing the resource sharing.
