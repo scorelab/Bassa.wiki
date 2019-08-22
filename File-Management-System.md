@@ -23,7 +23,8 @@ The service has the following functionalities:
 
 Following tables are used to manage data:  
 
-![Relational tables](https://drive.google.com/file/d/1G9n9CV85uAArQtzpkll4ip-bSjLWR8qv/view)  
+![Relational Tables](https://user-images.githubusercontent.com/29275810/63521582-5ce46300-c514-11e9-8107-bcd44a4a2be1.png)  
+
   
 1. **ACL**: This table stores information about the resources that are shared by the user among other users. Every row contains a user_id column which points to the user who has been granted access and has a foreign key constraint which references the user table. The id and entity column contain the id and the type of the resource (folder/file) and access column denotes the level of permission. (OWNER, READ, WRITE)   
   
@@ -39,7 +40,8 @@ Following tables are used to manage data:
 ### Backend  
 
 The backend contains an abstract class acting as a model for a resource. This design realisation comes from the fact that both folders and files largely have similar CRUD operations to perform over, with the exception of fetching children and uploading which are exclusive to folders and files respectively. The respective File and Folder models are simply classes of the resource base class. This firstly helps in maintaining a central blueprint for resources in case more entities are required in the future of similar kind. Secondly, this helps in reducing code volume since the endpoints have to only operate upon a single resource class, which can decide which entity to delegate the code to, depending upon, say, a query parameter which specifies whether a file or a folder is to be modified. Separate entities require separate routes and logic to handle which can often be redundant or tiresome to maintain.  
-The APIs consist of resource, notification, permission and uploading endpoints. Please refer to the URL endpoints Wiki for more extensive information on each of them.  
+The APIs consist of resource, notification, permission and uploading endpoints. Please refer to the [URL Endpoint Wiki](https://github.com/scorelab/Bassa/wiki/URL-Endpoints) for more extensive information on each of them.  
+
  - The resource endpoints handle CRUD and move folder/file operations, depending on the type of resource.  
  - The permission endpoints handle permission checks and grants for particular resources to certain user ids.  
  - The notification endpoints handle fetch and save of generated notifications for every user.  
