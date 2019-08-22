@@ -68,6 +68,7 @@ The Notification service handles fetching and saving notifications in the follow
  - When a queued user download completes
  - When a user signup request is approved
  - When a user is granted access to a resource  
+ 
 The fetch method is a poller function which polls for notifications for that user after a set interval of time and also when the user wishes to read the notifications. Based on whether there are any new notifications, the frontend handles the view of the display icon. The save event is fired during the aforementioned three scenarios. The notification service is injectable into other controllers.
 
 The Upload service is responsible for wrapping the incoming file type into form data object and send it as a multipart form-data to the backend internally which uploads the file to the server. The User service handles user session, id and username for various methods which require them.  
