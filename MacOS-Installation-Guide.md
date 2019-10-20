@@ -1,76 +1,67 @@
-# Installation Guide (MacOS)
-1. To make the installation of dependencies easier, we need to install a package manager for MacOS called `homebrew`. To do this:
-   - You need to first install XCode from [Mac Store](https://itunes.apple.com/us/app/xcode/id497799835?mt=12&ls=1)
-   - Now, run the command: 
-     ```
-     /usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)”
-     ```
-2. Install python3 and pip3, using the command:
-   ```
-   brew install python3
-   ```
-3. To install python3 setuptools:
-   - Go to [python.org's download page](https://pypi.python.org/pypi/setuptools#downloads) and download the latest version’s zip file<br>
-   - Now change directory into the `root` folder of the downloaded zip and run `setup.py` using python 3:    
-     ```
-     python3 setup.py
-     ```
-4. To install Aria2, run the command: 
-   ```
-   brew install aria2
-   ```
-  Sometimes, brew may not contain the package, if you get an error saying package not found, run the following commands
+## Setting up Bassa on MacOS
 
-   ```
-   ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)" < /dev/null 2> /dev/null
+First clone and move to the project repository 
 
-   brew install aria2   
-   ```
-5. Now you need to download the python modules required to run Bassa. Change directory to `components/core` and run command: 
-   ```
-   python3 setup.py develop
-   ``` 
-6. For managing the Bassa databases, you need to install and setup mysql:
-   - Run the commands- 
-     ```
-     brew install mysql
-     brew services start mysql
-     mysqladmin -u root password 'enter-a-password-for-your-sql-server'
-     ```
-   - Enter the mysql terminal and create a database named Bassa:
-     ```
-     mysql -u root -p
-     //Enter your sql server password
-     mysql>> Create Database Bassa;
-     mysql>> exit
-     ```
-   - Now change the working directory of terminal to root of Bassa. To import the data into the Bassa database, run- 
-      ```
-      mysql -u root -p Bassa < Bassa.sql
-      ``` 
-7. For setting up the front-end, run the following command to install node, bower and gulp: 
-   ```
-   brew install node
-   npm install -g bower
-   npm install -g gulp
-   ```
-8. To test the server, change directory to `components/core` and run the command:
-   ```
-   python3 Main.py
-   ```
-   While running the above the command, you might get errors saying some modules are not installed, try installing the modules by running
+```
+git clone https://github.com/scorelab/Bassa.git && cd Bassa
+```
 
-   ```
-   pip3 install <module name>
-   ```
-9. Open a new terminal and navigate to the `ui` directory and run 
-   ```
-   npm install
-   ```
-10.In the ui directory run the following command to start the Web Application
-   ```
-   gulp serve
-   //For the admin account- username: rand and password: pass
-   ```
+Install Bassa dependencies.
+```
+sudo ./setup.sh
+```
 
-**Bassa should now be successfully running on your system. Refer to the '[How to use Bassa](https://github.com/scorelab/Bassa/wiki/How-to-use-Bassa)' wiki to know more about using it.**
+#### Setting up Aria2c RPC server
+
+Open a new terminal window, move to downloads folder and start Aria2c server.
+```
+cd downloads/
+aria2c --enable-rpc --rpc-listen-all
+```
+
+#### Setting up Bassa Database
+
+Start the MySQL service on your machine and open the MySQL terminal to type the command for creating the Bassa Database.
+```
+create database Bassa;
+```
+Exit from MySQL terminal and insert the Bassa database schema in to the created database.
+```
+cd db_schema/
+mysql -u root -p  Bassa < Bassa.sql
+```
+Configure the Bassa database credentials in *components/core/DBCon.py* database connector file.
+
+If the environment variables are being used, modify as following :
+```python
+_db=MySQLdb.connect("db", os.environ.get('YOUR_DB_USERNAME'), os.environ.get('YOUR_DB_PASSWORD'), os.environ.get('Bassa')) 
+```
+
+If the environment variables are not configured and hardcoded strings are being used, replace as :
+```python
+_db=MySQLdb.connect(host="localhost", user="YOUR_DB_USERNAME", passwd="YOUR_DB_PASSWORD",db= "Bassa")
+```
+#### Setting up Bassa API server
+
+Change directory to API code base and install python modules
+```
+cd components/core/ 
+sudo python3 setup.py develop
+```
+Start Bassa API server 
+```
+sudo python3 Main.py
+```
+#### Setting up Bassa Web client and Gulp
+
+Open a new terminal window, move to UI code base and install node modules.
+```bash
+cd ui/
+sudo npm install
+sudo npm install --global bower gulp-cli
+```
+Start the Bassa Web Client
+```bash 
+gulp serve
+```
+You can access the Bassa Web Client at port **3000**.
