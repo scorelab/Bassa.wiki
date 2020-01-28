@@ -62,3 +62,4 @@ You can even refer to the Video Tutorial on-
    ```
    $ sudo apt install npm
    ```
+3) When you run into errors related to sass packages probably you might be using a bleeding edge node version. So ``node version 7`` is highly recommended.
