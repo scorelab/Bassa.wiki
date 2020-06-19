@@ -22,7 +22,7 @@ You can look into the Bassa API server end-points which are compiled [here](http
 
 ### Installation Guide
 
-[LINK](https://github.com/scorelab/Bassa/wiki/Bassa:-Installation-Guide)
+You can look at our [Wiki page](https://github.com/scorelab/Bassa/wiki/Bassa:-Installation-Guide) for the installation guide.
 
 ### Running Tests
 
