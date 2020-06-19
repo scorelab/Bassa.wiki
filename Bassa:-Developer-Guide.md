@@ -1,5 +1,5 @@
 ## Developer Guide
-Bassa is a multi-tier application that can serve users through dedicated Web, Android, and iOS clients. 
+Bassa is an n-tier application that can serve users through dedicated Web, Android, and iOS clients. 
 ### Architecture
 <br>
 
@@ -19,6 +19,18 @@ Bassa is a multi-tier application that can serve users through dedicated Web, An
 You can look into the permission-based file management system used in Bassa [here](https://github.com/scorelab/Bassa/wiki/File-Management-System)
 ### Server end-points
 You can look into the Bassa API server end-points which are compiled [here](https://github.com/scorelab/Bassa/wiki/URL-Endpoints)
+
+## Installation Guide
+
+### Setting up Bassa via containers
+* Using Docker and docker-compose [Recommended] [LINK](https://github.com/scorelab/Bassa/wiki/Setting-up-Bassa-via-containers)
+* Using Podman, buildah and podman-compose [Recommended] [LINK]()
+
+### Setting up Bassa on the host from source code
+* On Linux based operating systems [LINK](https://github.com/scorelab/Bassa/wiki/Linux-Installation-Guide)
+* On macOS [LINK](https://github.com/scorelab/Bassa/wiki/MacOS-Installation-Guide)
+* On Windows operation system [LINK](https://github.com/scorelab/Bassa/wiki/Windows-Installation-Guide)
+
 ### Running Tests
 
 ### API Tests
