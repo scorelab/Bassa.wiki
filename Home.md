@@ -1,4 +1,4 @@
-![logo](http://gdurl.com/7XYK)
+![logo](https://raw.githubusercontent.com/scorelab/Bassa/master/ui/src/assets/images/bassa.png)
 
 
 Automated Download Queue for Enterprise to take the best use of Internet bandwidth
