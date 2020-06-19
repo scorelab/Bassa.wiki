@@ -20,7 +20,7 @@ You can look into the permission-based file management system used in Bassa [her
 ### Server end-points
 You can look into the Bassa API server end-points which are compiled [here](https://github.com/scorelab/Bassa/wiki/URL-Endpoints)
 
-## Installation Guide
+### Installation Guide
 
 ### Setting up Bassa via containers
 * Using Docker and docker-compose [Recommended] [LINK](https://github.com/scorelab/Bassa/wiki/Setting-up-Bassa-via-containers)
