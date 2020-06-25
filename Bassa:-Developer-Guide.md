@@ -48,3 +48,11 @@ In case if you are stuck up with any issues during the setup or usage, look into
 
 ### git best practices 
 [Here](https://github.com/scorelab/Bassa/wiki/Git-Best-Practices-Guide) are the some best practices that can be followed while working on this project.
+
+### Using Prettier
+Prettier is an amazing tool for making codes look pretty. You can set up Prettier on your favorite IDE, check the below links.
+
+- [Sublime Text Plugin](https://github.com/jonlabelle/SublimeJsPrettier)
+- [Atom Plugin](https://github.com/prettier/prettier-atom)
+
+Find more plugins [here](https://github.com/prettier/prettier#editor-integration)
