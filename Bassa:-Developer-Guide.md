@@ -46,6 +46,10 @@ npm test OR yarn test
 ### Troubleshooting
 In case if you are stuck up with any issues during the setup or usage, look into the [troubleshooting](https://github.com/scorelab/Bassa/issues/375) list for help or file a new issue on the project repository.
 
+### other resources
+ - [Youtube](https://www.youtube.com/watch?v=96dD3AqTnPw) by Padam Chopra
+ - [Google Drive](https://drive.google.com/file/d/1Rw5xC0rnFOakCkrJSoN_F_Bep2OI_3Tg/view)  by Moses Paul
+
 ### git best practices 
 [Here](https://github.com/scorelab/Bassa/wiki/Git-Best-Practices-Guide) are the some best practices that can be followed while working on this project.
 
