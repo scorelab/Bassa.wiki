@@ -14,6 +14,7 @@
 - #### [Deployment Infrastructure]()
   - ##### [Containers](https://github.com/scorelab/Bassa/wiki/Setting-up-Bassa-via-containers)
   - ##### [Kubernetes](https://github.com/scorelab/Bassa/wiki/Bassa:-Kuberntes-Setup-Guide)
+  - ##### [Prometheus](https://github.com/scorelab/Bassa/wiki/Prometheus-for-monitoring-and-alerting-K8s-cluster)
 - #### [Add Ons]()
   - ##### [Minio file system container based setup guide](https://github.com/scorelab/Bassa/wiki/Minio-container-based-setup-guide)
 - #### [Contribution Guidelines](https://github.com/scorelab/Bassa/wiki/Contribution-Guidelines)
