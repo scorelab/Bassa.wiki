@@ -11,8 +11,11 @@
   - ##### [MacOS](https://github.com/scorelab/Bassa/wiki/MacOS-Installation-Guide)
   - ##### [Windows](https://github.com/scorelab/Bassa/wiki/Windows-Installation-Guide)
   - ##### [Containers](https://github.com/scorelab/Bassa/wiki/Setting-up-Bassa-via-containers)
+- #### [Deployment Infrastructure]()
+  - ##### [Containers](https://github.com/scorelab/Bassa/wiki/Setting-up-Bassa-via-containers)
   - ##### [Kubernetes](https://github.com/scorelab/Bassa/wiki/Bassa:-Kuberntes-Setup-Guide)
-  - ##### [Minio FS container based setup guide](https://github.com/scorelab/Bassa/wiki/Minio-container-based-setup-guide)
+- #### [Add Ons]()
+  - ##### [Minio file system container based setup guide](https://github.com/scorelab/Bassa/wiki/Minio-container-based-setup-guide)
 - #### [Contribution Guidelines](https://github.com/scorelab/Bassa/wiki/Contribution-Guidelines)
 
 
