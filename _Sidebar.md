@@ -11,7 +11,7 @@
   - ##### [MacOS](https://github.com/scorelab/Bassa/wiki/MacOS-Installation-Guide)
   - ##### [Windows](https://github.com/scorelab/Bassa/wiki/Windows-Installation-Guide)
   - ##### [Containers](https://github.com/scorelab/Bassa/wiki/Setting-up-Bassa-via-containers)
-- #### [Deployment Infrastructure]()
+- #### [Deployment Infrastructure](https://github.com/scorelab/Bassa/wiki/Deployment-Infrastructure)
   - ##### [Containers](https://github.com/scorelab/Bassa/wiki/Setting-up-Bassa-via-containers)
   - ##### [Kubernetes](https://github.com/scorelab/Bassa/wiki/Bassa:-Kuberntes-Setup-Guide)
   - ##### [Prometheus](https://github.com/scorelab/Bassa/wiki/Prometheus-for-monitoring-and-alerting-K8s-cluster)
