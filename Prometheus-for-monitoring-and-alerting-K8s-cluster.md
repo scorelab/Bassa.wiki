@@ -1,5 +1,9 @@
 ## Prometheus for monitoring and alerting K8s cluster
+We can use Prometheus as a complete monitoring and alerting system for our K8s cluster. You can see related K8s scripts at `scripts/kubernetes/`.
 
+![Prometheus Image goes here]()
+
+Above image would help you in understanding different components part of the alerting and monitoring system. Feel free to modify the configurations as you wish.
 
 ### Alert Rules
 Set of rules or conditions when satisfied Prometheus fires alert to Alert Manager. Rules are written in the YAML configuration file which will be used by Prometheus. There are a number of clauses to be defined in the configuration file to describe the alert triggers.
